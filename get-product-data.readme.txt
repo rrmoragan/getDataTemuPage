@@ -1,0 +1,118 @@
+Descripción:
+==================================================================
+    Este script fue desarrollado para ser utilizado en conjunto con otros sistemas para automatizar la descarga de diferentes tipos de datos como son:
+
+    descarga datos de tipo textual de la página trabajada
+    descarga listado de las imagenes que componen a la pagina
+    creación de archivos necesarios para almacenar los datos obtenidos
+
+
+datos de ejemplo:
+==================================================================
+
+sección 1
+==================================================================
+    Temu Data Display v3.9.4
+
+    Producto
+     ... Sku: 601105828839794
+     ... Url: https://www.temu.com/mx/120pcs-60pcs--de-nylon-reutilizables-de-color-para-cables--resistencia-adecuadas-para-uso-en-exteriores-se-pueden-desatascar-y-quitar-ideales-para--de-cables-y-para--enredaderas-de-jardin-g-601105828839794.html
+     ... Nombre: 120pcs/60pcs Bridas de Nylon Reutilizables de Color para Cables de Alta Resistencia, Adecuadas para Uso en Exteriores, Se Pueden Desatascar y Quitar, Ideales para la Gestión de Cables y para Atar Enredaderas de Jardín
+     ... Proveedor: Mistysongding
+     ... Url proveedor: https://www.temu.com/mall.html?_bg_fs=1&mall_id=634418215277884&goods_id=601105828839794&sticky_type=3
+     ... Precio: 32.82, Fecha: 2026-03-01
+
+    Detalles del producto
+     ... Material:  Nylon
+     ... Color:  Blanco, Oscuro, Rojo oscuro
+     ... Funciones especiales:  plegable
+     ... ID del artículo:  TQ12695429
+     ... Origen:  Zhejiang,China
+
+    Listado de tallas
+     ... color: Paquete mixto de 120 piezas de 6 colores, talla: 4 (3.6) x 150 mm
+     ... color: Paquete mixto de 60 piezas y 6 colores, talla: 4 (3.6) x 150 mm
+
+    Listado de imágenes
+
+    ## utilizando metodo 1
+    yt-dlp "https://goods-vod.kwcdn.com/goods-video/20aafbe3c9d6a70bbde21c83df95f50e1c9f1cd9gs2CV.f30.mp4" --restrict-filenames --no-overwrites -o "vid-%(id)s.%(ext)s"
+
+     ... Color: Paquete mixto de 120 piezas de 6 colores
+
+     ... Color: Paquete mixto de 60 piezas y 6 colores
+     ... image: https://img.kwcdn.com/product/fancy/0a891d46-0a7d-413d-8606-256a6cc49695.jpg
+     ... image: https://img.kwcdn.com/product/fancy/28219a4d-e96e-42b8-9d7c-a28b44e8a313.jpg
+     ... image: https://img.kwcdn.com/product/fancy/7b2df6e7-d594-4d4e-aba3-2b530b5af151.jpg
+     ... image: https://img.kwcdn.com/product/open/25019ab3ea7f4676aa470fdd00528028-goods.jpeg
+     ... image: https://img.kwcdn.com/product/fancy/39912a81-2dec-4f3e-9bee-4f783ed939d0.jpg
+     ... image: https://img.kwcdn.com/product/open/ddfa4afbd86440ae83a400e591ec1742-goods.jpeg
+     ... image: https://img.kwcdn.com/product/open/d39a660b22f14678ad723eac086623bf-goods.jpeg
+     ... image: https://img.kwcdn.com/product/fancy/9457afc5-d5e7-4714-9f4a-79ca7d31e371.jpg
+     ... image: https://img.kwcdn.com/product/fancy/570ccea5-12e3-4a01-87af-13489b59b3c0.jpg
+     ... image: https://img.kwcdn.com/product/fancy/341cf8b4-5385-4e84-8d35-f3dfa5d00774.jpg
+     ... image: https://img.kwcdn.com/product/fancy/40bf6386-54ea-420d-9050-27160c438d93.jpg
+     ... image: https://img.kwcdn.com/product/fancy/077106a1-f98a-4003-872f-a93d3a66d638.jpg
+
+sección 2
+==================================================================
+    Temu Data Display v3.9.4
+
+    files ...
+    ----------------------------------------------
+
+    <!-- sku -->
+    preview-601105828839794-
+    find | grep 601105828839794
+
+    ----------------------------------------------
+
+    touch  images-601105828839794.sh
+    touch  sku-601105828839794.html
+    nano   601105828839794-TQ12695429.txt
+    start .
+    start  601105828839794-TQ12695429.txt
+    start  images-601105828839794.sh
+
+
+sección 3
+==================================================================
+    Temu Data Display v3.9.4
+
+    Listado de imágenes
+    
+    nota:
+    El script bash esta diseña para descargar solo las imágenes que no existan en el disco local
+
+    ----------------------------------------------
+    #!/bin/bash
+
+    ## utilizando metodo 1
+    yt-dlp "https://goods-vod.kwcdn.com/goods-video/20aafbe3c9d6a70bbde21c83df95f50e1c9f1cd9gs2CV.f30.mp4" --restrict-filenames --no-overwrites -o "vid-%(id)s.%(ext)s"
+
+    declare -A files=(
+
+        ## preview-601105828839794-
+        ## color: Paquete mixto de 120 piezas de 6 colores
+        ## color: Paquete mixto de 60 piezas y 6 colores
+
+        ["1.01.601105828839794.jpg"]="https://img.kwcdn.com/product/fancy/0a891d46-0a7d-413d-8606-256a6cc49695.jpg"
+        ["1.02.601105828839794.jpg"]="https://img.kwcdn.com/product/fancy/28219a4d-e96e-42b8-9d7c-a28b44e8a313.jpg"
+        ["1.03.601105828839794.jpg"]="https://img.kwcdn.com/product/fancy/7b2df6e7-d594-4d4e-aba3-2b530b5af151.jpg"
+        ["1.04.601105828839794.jpg"]="https://img.kwcdn.com/product/open/25019ab3ea7f4676aa470fdd00528028-goods.jpeg"
+        ["1.05.601105828839794.jpg"]="https://img.kwcdn.com/product/fancy/39912a81-2dec-4f3e-9bee-4f783ed939d0.jpg"
+        ["1.06.601105828839794.jpg"]="https://img.kwcdn.com/product/open/ddfa4afbd86440ae83a400e591ec1742-goods.jpeg"
+        ["1.07.601105828839794.jpg"]="https://img.kwcdn.com/product/open/d39a660b22f14678ad723eac086623bf-goods.jpeg"
+        ["1.08.601105828839794.jpg"]="https://img.kwcdn.com/product/fancy/9457afc5-d5e7-4714-9f4a-79ca7d31e371.jpg"
+        ["1.09.601105828839794.jpg"]="https://img.kwcdn.com/product/fancy/570ccea5-12e3-4a01-87af-13489b59b3c0.jpg"
+        ["1.10.601105828839794.jpg"]="https://img.kwcdn.com/product/fancy/341cf8b4-5385-4e84-8d35-f3dfa5d00774.jpg"
+        ["1.11.601105828839794.jpg"]="https://img.kwcdn.com/product/fancy/40bf6386-54ea-420d-9050-27160c438d93.jpg"
+        ["1.12.601105828839794.jpg"]="https://img.kwcdn.com/product/fancy/077106a1-f98a-4003-872f-a93d3a66d638.jpg"
+    )
+
+    for file in "${!files[@]}"; do
+        [ -f "$file" ] || wget -O "$file" "${files[$file]}"
+    done
+
+    echo "-- finite --"
+    ----------------------------------------------
